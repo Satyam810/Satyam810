@@ -54,10 +54,7 @@
   <path class="wave" d="M 0 190 Q 260 165 510 186 T 900 176" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1" opacity="0.5"/>
 
   <g transform="translate(450, 0)" text-anchor="middle">
-    <rect x="-152" y="34" width="304" height="24" rx="12" fill="#ffffff" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
-    <text x="0" y="50" class="mono pill">AI / ML ENGINEER · CO-FOUNDER @COURAGE-LIBRARY</text>
-
-    <text x="0" y="108" class="name">Satyam Kumar</text>
-    <text x="0" y="138" class="sub">Vision-Language Models · Legal AI · Developer Tools · B.Tech CSE (AI &amp; ML)</text>
+    <text x="0" y="96" class="name">Satyam Kumar</text>
+    <text x="0" y="130" class="sub">AI/ML Engineer · Vision-Language Models · Legal AI · Developer Tools</text>
   </g>
 </svg>
