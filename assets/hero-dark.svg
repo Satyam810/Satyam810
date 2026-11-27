@@ -2,23 +2,37 @@
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .wave, .orb, .diag { animation: none !important; }
+        .wave, .signal, .orb, .dot { animation: none !important; }
       }
       text { font-family: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; }
-      .name { font-size: 40px; font-weight: 700; fill: #f8fafc; letter-spacing: -0.8px; }
+      .name { font-size: 42px; font-weight: 700; fill: #f8fafc; letter-spacing: -0.9px; }
       .sub { font-size: 14.5px; font-weight: 400; fill: #94a3b8; }
-      .pill { font-size: 10.5px; font-weight: 600; fill: #34d399; letter-spacing: 0.9px; }
       .orb { animation: floatOrb 8s ease-in-out infinite; }
       .orb2 { animation: floatOrb 10s ease-in-out infinite reverse; }
       @keyframes floatOrb {
         0%, 100% { transform: translate(0, 0); opacity: 0.22; }
-        50% { transform: translate(-8px, 6px); opacity: 0.36; }
+        50% { transform: translate(-8px, 6px); opacity: 0.38; }
       }
-      .wave { animation: waveShift 9s ease-in-out infinite; }
-      @keyframes waveShift {
-        0%, 100% { opacity: 0.28; }
-        50% { opacity: 0.55; }
+      .signal {
+        stroke-dasharray: 140 820;
+        stroke-dashoffset: 960;
+        animation: travel 6s linear infinite;
+      }
+      .signal2 {
+        stroke-dasharray: 100 860;
+        stroke-dashoffset: 960;
+        animation: travel 8s linear infinite;
+        animation-delay: -3s;
+      }
+      @keyframes travel {
+        to { stroke-dashoffset: 0; }
+      }
+      .dot { animation: dotPulse 5s ease-in-out infinite; }
+      .dot2 { animation-delay: -1.6s; }
+      .dot3 { animation-delay: -3.2s; }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.2; r: 1.8; }
+        50% { opacity: 0.75; r: 2.8; }
       }
     </style>
     <linearGradient id="bg-obs" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -35,8 +49,13 @@
       <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="stroke-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="pulse-grad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#10B981" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#34d399" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid-obs" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -50,9 +69,18 @@
   <circle class="orb" cx="240" cy="40" r="150" fill="url(#em-glow)"/>
   <circle class="orb2" cx="680" cy="180" r="160" fill="url(#cy-glow)"/>
 
-  <!-- Subtle flowing horizon wave -->
-  <path class="wave" d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#stroke-grad)" stroke-width="1.5"/>
-  <path class="wave" d="M 0 190 Q 260 165 510 186 T 900 176" fill="none" stroke="url(#stroke-grad)" stroke-width="1" opacity="0.5"/>
+  <!-- Base horizon curves + traveling neural signal pulses -->
+  <path d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#stroke-grad)" stroke-width="1.2"/>
+  <path class="signal" d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#pulse-grad)" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M 0 192 Q 260 167 510 188 T 900 178" fill="none" stroke="url(#stroke-grad)" stroke-width="1" opacity="0.6"/>
+  <path class="signal2" d="M 0 192 Q 260 167 510 188 T 900 178" fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Subtle breathing grid nodes -->
+  <circle class="dot" cx="140" cy="56" r="2" fill="#10B981"/>
+  <circle class="dot dot2" cx="756" cy="56" r="2" fill="#06B6D4"/>
+  <circle class="dot dot3" cx="812" cy="112" r="2" fill="#10B981"/>
+  <circle class="dot dot2" cx="84" cy="140" r="2" fill="#06B6D4"/>
 
   <!-- Centered Identity -->
   <g transform="translate(450, 0)" text-anchor="middle">

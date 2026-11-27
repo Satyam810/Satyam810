@@ -2,23 +2,37 @@
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .wave, .orb { animation: none !important; }
+        .wave, .signal, .orb, .dot { animation: none !important; }
       }
       text { font-family: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif; }
-      .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; }
-      .name { font-size: 40px; font-weight: 700; fill: #0f172a; letter-spacing: -0.8px; }
+      .name { font-size: 42px; font-weight: 700; fill: #0f172a; letter-spacing: -0.9px; }
       .sub { font-size: 14.5px; font-weight: 400; fill: #475569; }
-      .pill { font-size: 10.5px; font-weight: 600; fill: #059669; letter-spacing: 0.9px; }
       .orb { animation: floatOrb 8s ease-in-out infinite; }
       .orb2 { animation: floatOrb 10s ease-in-out infinite reverse; }
       @keyframes floatOrb {
         0%, 100% { transform: translate(0, 0); opacity: 0.16; }
         50% { transform: translate(-8px, 6px); opacity: 0.28; }
       }
-      .wave { animation: waveShift 9s ease-in-out infinite; }
-      @keyframes waveShift {
-        0%, 100% { opacity: 0.35; }
-        50% { opacity: 0.65; }
+      .signal {
+        stroke-dasharray: 140 820;
+        stroke-dashoffset: 960;
+        animation: travel 6s linear infinite;
+      }
+      .signal2 {
+        stroke-dasharray: 100 860;
+        stroke-dashoffset: 960;
+        animation: travel 8s linear infinite;
+        animation-delay: -3s;
+      }
+      @keyframes travel {
+        to { stroke-dashoffset: 0; }
+      }
+      .dot { animation: dotPulse 5s ease-in-out infinite; }
+      .dot2 { animation-delay: -1.6s; }
+      .dot3 { animation-delay: -3.2s; }
+      @keyframes dotPulse {
+        0%, 100% { opacity: 0.2; r: 1.8; }
+        50% { opacity: 0.7; r: 2.8; }
       }
     </style>
     <linearGradient id="bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -35,8 +49,13 @@
       <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="stroke-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#059669" stop-opacity="0.55"/>
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="pulse-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#10B981" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid-l" width="28" height="28" patternUnits="userSpaceOnUse">
@@ -50,8 +69,16 @@
   <circle class="orb" cx="240" cy="40" r="150" fill="url(#em-glow-l)"/>
   <circle class="orb2" cx="680" cy="180" r="160" fill="url(#cy-glow-l)"/>
 
-  <path class="wave" d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1.5"/>
-  <path class="wave" d="M 0 190 Q 260 165 510 186 T 900 176" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1" opacity="0.5"/>
+  <path d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1.2"/>
+  <path class="signal" d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#pulse-grad-l)" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M 0 192 Q 260 167 510 188 T 900 178" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1" opacity="0.6"/>
+  <path class="signal2" d="M 0 192 Q 260 167 510 188 T 900 178" fill="none" stroke="#0891b2" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+
+  <circle class="dot" cx="140" cy="56" r="2" fill="#059669"/>
+  <circle class="dot dot2" cx="756" cy="56" r="2" fill="#0891b2"/>
+  <circle class="dot dot3" cx="812" cy="112" r="2" fill="#059669"/>
+  <circle class="dot dot2" cx="84" cy="140" r="2" fill="#0891b2"/>
 
   <g transform="translate(450, 0)" text-anchor="middle">
     <text x="0" y="96" class="name">Satyam Kumar</text>

@@ -127,8 +127,16 @@ def stats_svg(stats, dark=True):
   <text x="{x + 14}" y="{val_y}" fill="{text_primary}" font-size="{font_sz}" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{val}</text>'''
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
+  <defs>
+    <style>
+      @media (prefers-reduced-motion: reduce) {{ .live {{ animation: none !important; }} }}
+      .live {{ animation: livePulse 2.8s ease-in-out infinite; }}
+      @keyframes livePulse {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
+    </style>
+  </defs>
   <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">ACTIVITY</text>
+  <circle class="live" cx="28" cy="23" r="3.5" fill="{accent}"/>
+  <text x="38" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">ACTIVITY</text>
   {cells}
 </svg>'''
 
@@ -186,6 +194,17 @@ def langs_svg(stats, dark=True):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
   <defs>
+    <style>
+      @media (prefers-reduced-motion: reduce) {{ .bar-fill {{ animation: none !important; }} }}
+      .bar-fill {{
+        transform-origin: 24px 42px;
+        animation: growBar 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }}
+      @keyframes growBar {{
+        from {{ transform: scaleX(0); }}
+        to {{ transform: scaleX(1); }}
+      }}
+    </style>
     <clipPath id="bar-clip">
       <rect x="24" y="42" width="394" height="10" rx="5"/>
     </clipPath>
@@ -193,7 +212,9 @@ def langs_svg(stats, dark=True):
   <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
   <text x="24" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
   <g clip-path="url(#bar-clip)">
-    {segments}
+    <g class="bar-fill">
+      {segments}
+    </g>
   </g>
   {legend}
 </svg>'''
