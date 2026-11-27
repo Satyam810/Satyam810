@@ -7,7 +7,11 @@
 
 <br/><br/>
 
-[LinkedIn](https://www.linkedin.com/in/satyamlpu/) · [Medium](https://medium.com/@satyamvatsa810) · [Portfolio](https://satyamkumar.tech) · [HuggingFace](https://huggingface.co/Satyam810) · [LeetCode](https://leetcode.com/satyam810)
+<a href="https://www.linkedin.com/in/satyamlpu/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn" height="32"></picture></a>
+<a href="https://medium.com/@satyamvatsa810"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-medium-dark.svg"><img src="assets/btn-medium-light.svg" alt="Medium" height="32"></picture></a>
+<a href="https://satyamkumar.tech"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img src="assets/btn-portfolio-light.svg" alt="Portfolio" height="32"></picture></a>
+<a href="https://huggingface.co/Satyam810"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-hf-dark.svg"><img src="assets/btn-hf-light.svg" alt="HuggingFace" height="32"></picture></a>
+<a href="https://leetcode.com/satyam810"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-leetcode-dark.svg"><img src="assets/btn-leetcode-light.svg" alt="LeetCode" height="32"></picture></a>
 
 </div>
 
@@ -22,10 +26,9 @@ I'm a final-year B.Tech CSE (AI & ML) student at LPU and co-founder of [Courage-
 
 ## Currently
 
-- Writing a from-scratch [CLIP implementation](https://github.com/Satyam810/Building-CLIP-From-Scratch) in PyTorch — custom ViT, masked text Transformer, InfoNCE / SigLIP / Triplet losses, zero-shot eval. Companion [Medium article](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112) covers the internals.
-- Building [LexAI](https://github.com/Satyam810/LexAi) — semantic search over Indian court judgments using LegalBERT + FAISS, deployed on [HuggingFace Spaces](https://huggingface.co/spaces/Satyam810/lexai).
-- Maintaining [ContextOS](https://github.com/Satyam810/ContextOS) — a Chrome extension that gives every AI chat platform (ChatGPT, Claude, Gemini) persistent project memory via local storage and Groq.
-- Solving LeetCode daily — [leetcode-solutions](https://github.com/Satyam810/leetcode-solutions) in Python and C++.
+- Writing and benchmarking [Building-CLIP-From-Scratch](https://github.com/Satyam810/Building-CLIP-From-Scratch) in pure PyTorch, alongside a [Medium walkthrough](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112).
+- Iterating on [LexAI](https://github.com/Satyam810/LexAi) semantic retrieval quality using LegalBERT and FAISS.
+- Practicing DSA in Python and C++ in [leetcode-solutions](https://github.com/Satyam810/leetcode-solutions).
 
 ## Featured work
 
@@ -35,38 +38,38 @@ I'm a final-year B.Tech CSE (AI & ML) student at LPU and co-founder of [Courage-
 
 ### [Building-CLIP-From-Scratch](https://github.com/Satyam810/Building-CLIP-From-Scratch)
 
-From-scratch PyTorch CLIP with a custom ViT encoder, masked text Transformer, three contrastive losses (InfoNCE, SigLIP, Triplet), five training presets, and zero-shot evaluation on CIFAR-10. No dependency on `transformers` or `open_clip`.
+<p align="center">
+  <img src="assets/clip-sim.svg" alt="Animated CLIP similarity matrix showing image-text diagonal alignment" width="220">
+</p>
 
-`Python · PyTorch · Jupyter`
+From-scratch PyTorch CLIP with a custom ViT encoder, masked text Transformer, InfoNCE / SigLIP / Triplet losses, 5 presets, and CIFAR-10 zero-shot eval. Zero dependency on `transformers` or `open_clip`.
+
+`Python · PyTorch · Jupyter` · [Article](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112)
 
 </td>
 <td width="50%" valign="top">
 
 ### [LexAI](https://github.com/Satyam810/LexAi)
 
-Semantic search engine for Indian court judgments. Uses LegalBERT embeddings + FAISS for retrieval, finds similar past rulings, and flags legal inconsistencies — no LLM hallucinations. Live on HuggingFace Spaces.
+Semantic search engine for Indian court judgments. Uses LegalBERT embeddings + FAISS for retrieval, finds similar past rulings, and flags legal inconsistencies without LLM hallucinations.
 
-`Python · Streamlit · FAISS · LegalBERT`
+`Python · Streamlit · FAISS · LegalBERT` · [Live Demo](https://huggingface.co/spaces/Satyam810/lexai)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+---
 
 ### [ContextOS](https://github.com/Satyam810/ContextOS)
 
-Chrome extension that gives ChatGPT, Claude, Gemini, DeepSeek, and Perplexity a shared project memory. Stores context locally, injects it into every new chat so you never re-explain your stack. Powered by Groq.
+Chrome MV3 extension giving ChatGPT, Claude, Gemini, DeepSeek, and Perplexity a shared local project memory powered by Groq.
 
 `JavaScript · Chrome MV3 · Groq API`
 
-</td>
-<td width="50%" valign="top">
+---
 
 ### [leetcode-companion](https://github.com/Satyam810/leetcode-companion)
 
-Auto-solve trigger pipeline for LeetCode with interactive AI guidance, powered by Groq LLaMA 3.3. Syncs solutions to GitHub automatically.
+Auto-solve trigger pipeline for LeetCode with interactive AI guidance powered by Groq LLaMA 3.3 and automatic GitHub sync.
 
-`JavaScript · Groq API · LLaMA 3.3` ⭐ 1
+`JavaScript · Groq API · LLaMA 3.3` · ⭐ 1
 
 </td>
 </tr>
@@ -75,31 +78,37 @@ Auto-solve trigger pipeline for LeetCode with interactive AI guidance, powered b
 ## Writing
 
 <!-- BLOG-POST-LIST:START -->
-- [Building CLIP from Scratch with PyTorch: A Step-by-Step Guide to Vision-Language Models](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112?source=rss-c0af05ec3089------2)
+- [Building CLIP from Scratch with PyTorch: A Step-by-Step Guide to Vision-Language Models](https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112)
 <!-- BLOG-POST-LIST:END -->
 
 ## Toolbox
 
-**Languages:** Python, JavaScript, TypeScript, C++, SQL, HTML/CSS  
-**ML / DL:** PyTorch, TensorFlow, scikit-learn, OpenCV, FAISS, Jupyter  
-**LLM tooling:** HuggingFace Transformers, LangChain, Groq, Ollama, Streamlit  
-**Infra:** Docker, Git, GitHub Actions, FastAPI, Flask, Django, PostgreSQL, MongoDB
+| Languages | ML / DL | LLM Tooling | Infra & Web |
+| :--- | :--- | :--- | :--- |
+| Python, TypeScript | PyTorch, TensorFlow | HuggingFace, LangChain | Docker, GitHub Actions |
+| JavaScript, C++ | scikit-learn, OpenCV | Groq, Ollama | FastAPI, Flask, Django |
+| SQL, HTML / CSS | FAISS, Jupyter | Streamlit | PostgreSQL, MongoDB |
 
 ## GitHub in numbers
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" alt="GitHub stats" width="460">
-</picture>
+<table>
+<tr>
+<td width="50%" align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+    <img src="assets/stats-light.svg" alt="GitHub activity stats" width="430">
+  </picture>
+</td>
+<td width="50%" align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg">
+    <img src="assets/langs-light.svg" alt="Language breakdown" width="430">
+  </picture>
+</td>
+</tr>
+</table>
 
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg">
-  <img src="assets/langs-light.svg" alt="Language breakdown" width="460">
-</picture>
-
-<sub>Updated daily by a <a href=".github/workflows/update-profile.yml">GitHub Action</a> that queries the API — no third-party services.</sub>
+<sub>Updated daily by <a href=".github/workflows/update-profile.yml">update-profile.yml</a> using the GitHub API — no third-party services.</sub>
 
 ## Let's talk
 

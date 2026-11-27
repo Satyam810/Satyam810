@@ -10,7 +10,7 @@ Outputs:
   assets/langs-light.svg  — language bar (light theme)
 
 Requirements:
-  Python 3.9+, requests  (pip install requests)
+  Python 3.9+ (stdlib only)
 
 Usage:
   GITHUB_TOKEN=ghp_... python scripts/generate_stats.py
@@ -18,7 +18,11 @@ Usage:
 The GitHub Actions workflow runs this automatically on a daily cron.
 """
 
-import os, json, sys
+import os
+import json
+import sys
+import re
+import xml.etree.ElementTree as ET
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 from collections import defaultdict
@@ -29,6 +33,7 @@ OWNER = "Satyam810"
 API = "https://api.github.com"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
 
 def api(path):
     headers = {"Accept": "application/vnd.github+json"}
@@ -41,6 +46,7 @@ def api(path):
     except HTTPError as e:
         print(f"API error {e.code} on {path}", file=sys.stderr)
         return None
+
 
 def fetch_repos():
     repos = []
@@ -55,74 +61,77 @@ def fetch_repos():
         page += 1
     return repos
 
+
 def gather_stats(repos):
     public = [r for r in repos if not r.get("private") and not r.get("fork")]
-    total_stars = sum(r.get("stargazers_count", 0) for r in public)
 
-    # Languages (aggregate bytes from each repo)
     lang_bytes = defaultdict(int)
+    aiml_repos = 0
     for r in public:
         data = api(f"/repos/{OWNER}/{r['name']}/languages")
         if data:
             for lang, b in data.items():
                 lang_bytes[lang] += b
+            if "Python" in data or "Jupyter Notebook" in data:
+                aiml_repos += 1
 
-    # Recent commits (last 30 days)
-    since = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
-    recent_commits = 0
+    # Recent commits (last 90 days) across non-empty repos
+    since = (datetime.now(timezone.utc) - timedelta(days=90)).isoformat()
+    recent_commits_90d = 0
     for r in public:
-        commits = api(f"/repos/{OWNER}/{r['name']}/commits?author={OWNER}&since={since}&per_page=100")
+        if r.get("size", 0) == 0:
+            continue
+        commits = api(
+            f"/repos/{OWNER}/{r['name']}/commits?author={OWNER}&since={since}&per_page=100"
+        )
         if commits and isinstance(commits, list):
-            recent_commits += len(commits)
+            recent_commits_90d += len(commits)
+
+    pushed_dates = [r.get("pushed_at", "") for r in public if r.get("pushed_at")]
+    latest_push = "—"
+    if pushed_dates:
+        latest_dt = datetime.fromisoformat(max(pushed_dates).replace("Z", "+00:00"))
+        latest_push = latest_dt.strftime("%b %d, %Y")
 
     return {
         "public_repos": len(public),
-        "total_stars": total_stars,
-        "recent_commits_30d": recent_commits,
+        "aiml_repos": aiml_repos,
+        "recent_commits_90d": recent_commits_90d,
+        "latest_push": latest_push,
         "languages": dict(sorted(lang_bytes.items(), key=lambda x: -x[1])),
     }
 
-# ── SVG templates ────────────────────────────────────────────────────────────
 
 def stats_svg(stats, dark=True):
     bg = "#0d1117" if dark else "#ffffff"
+    cell_bg = "#161b22" if dark else "#f6f8fa"
     text_primary = "#e6edf3" if dark else "#1f2328"
     text_secondary = "#8b949e" if dark else "#656d76"
     accent = "#3B82F6"
     border = "#21262d" if dark else "#d0d7de"
 
-    items = [
-        ("Public repos", str(stats["public_repos"])),
-        ("Total stars", str(stats["total_stars"])),
-        ("Commits (30d)", str(stats["recent_commits_30d"])),
+    cards = [
+        ("PUBLIC REPOS", str(stats["public_repos"]), 24, 42),
+        ("PYTHON / ML REPOS", str(stats["aiml_repos"]), 230, 42),
+        ("COMMITS (90D)", str(stats["recent_commits_90d"]), 24, 110),
+        ("LATEST PUSH", stats["latest_push"], 230, 110),
     ]
 
-    # Top 5 languages for the mini list
-    total_bytes = sum(stats["languages"].values()) or 1
-    top_langs = list(stats["languages"].items())[:5]
+    cells = ""
+    for label, val, x, y in cards:
+        font_sz = "22" if len(val) <= 6 else "16"
+        val_y = y + 40 if len(val) <= 6 else y + 38
+        cells += f'''
+  <rect x="{x}" y="{y}" width="188" height="54" rx="6" fill="{cell_bg}" stroke="{border}" stroke-width="1"/>
+  <text x="{x + 14}" y="{y + 18}" fill="{text_secondary}" font-size="10" font-weight="600" letter-spacing="0.6" font-family="JetBrains Mono, Consolas, monospace">{label}</text>
+  <text x="{x + 14}" y="{val_y}" fill="{text_primary}" font-size="{font_sz}" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{val}</text>'''
 
-    rows = ""
-    for i, (label, value) in enumerate(items):
-        y = 48 + i * 32
-        rows += f'''
-    <text x="24" y="{y}" fill="{text_secondary}" font-size="13" font-family="Inter, Segoe UI, sans-serif">{label}</text>
-    <text x="200" y="{y}" fill="{text_primary}" font-size="14" font-weight="600" font-family="JetBrains Mono, Consolas, monospace">{value}</text>'''
-
-    lang_rows = ""
-    for i, (lang, b) in enumerate(top_langs):
-        y = 48 + i * 24
-        pct = round(b / total_bytes * 100, 1)
-        lang_rows += f'''
-    <text x="270" y="{y}" fill="{text_secondary}" font-size="12" font-family="Inter, Segoe UI, sans-serif">{lang}</text>
-    <text x="420" y="{y}" fill="{text_primary}" font-size="12" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">{pct}%</text>'''
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 170" width="460" height="170">
-  <rect width="460" height="170" rx="6" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="26" fill="{accent}" font-size="11" font-weight="600" font-family="Inter, Segoe UI, sans-serif" letter-spacing="1">GITHUB STATS</text>
-  {rows}
-  <line x1="244" y1="16" x2="244" y2="154" stroke="{border}" stroke-width="1"/>
-  {lang_rows}
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
+  <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <text x="24" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">ACTIVITY</text>
+  {cells}
 </svg>'''
+
 
 def langs_svg(stats, dark=True):
     bg = "#0d1117" if dark else "#ffffff"
@@ -131,50 +140,65 @@ def langs_svg(stats, dark=True):
     border = "#21262d" if dark else "#d0d7de"
 
     colors = {
-        "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
-        "Jupyter Notebook": "#DA5B0B", "HTML": "#e34c26", "CSS": "#563d7c",
-        "C++": "#f34b7d", "C": "#555555", "Dockerfile": "#384d54",
+        "Python": "#3572A5",
+        "JavaScript": "#f1e05a",
+        "TypeScript": "#3178c6",
+        "Jupyter Notebook": "#DA5B0B",
+        "HTML": "#e34c26",
+        "CSS": "#8B5CF6",
+        "C++": "#f34b7d",
+        "Other": "#8b949e",
     }
 
     total = sum(stats["languages"].values()) or 1
-    top = list(stats["languages"].items())[:8]
+    major = []
+    other_bytes = 0
+    for lang, b in stats["languages"].items():
+        if (b / total * 100) >= 1.0 and len(major) < 5:
+            major.append((lang, b))
+        else:
+            other_bytes += b
+    if other_bytes > 0:
+        major.append(("Other", other_bytes))
 
-    bar_width = 410
-    bar_y = 36
+    bar_w = 394
     segments = ""
     x = 24
-    for lang, b in top:
-        w = max(2, round(b / total * bar_width))
+    for i, (lang, b) in enumerate(major):
+        w = bar_w - (x - 24) if i == len(major) - 1 else max(4, round(b / total * bar_w))
         c = colors.get(lang, "#8b949e")
-        segments += f'<rect x="{x}" y="{bar_y}" width="{w}" height="10" rx="2" fill="{c}"/>'
+        segments += f'<rect x="{x}" y="42" width="{w}" height="10" fill="{c}"/>'
         x += w
 
     legend = ""
-    lx, ly = 24, 66
-    for lang, b in top:
+    for i, (lang, b) in enumerate(major):
         pct = round(b / total * 100, 1)
         c = colors.get(lang, "#8b949e")
+        col = i % 2
+        row = i // 2
+        lx = 24 if col == 0 else 230
+        ly = 84 + row * 32
         legend += f'''
-    <circle cx="{lx}" cy="{ly - 4}" r="4" fill="{c}"/>
-    <text x="{lx + 10}" y="{ly}" fill="{text_primary}" font-size="11" font-family="Inter, Segoe UI, sans-serif">{lang} <tspan fill="{text_secondary}">{pct}%</tspan></text>'''
-        lx += max(90, len(lang) * 8 + 55)
-        if lx > 390:
-            lx = 24
-            ly += 22
+  <circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{c}"/>
+  <text x="{lx + 16}" y="{ly}" fill="{text_primary}" font-size="12" font-family="Inter, Segoe UI, sans-serif">{lang}</text>
+  <text x="{lx + 186}" y="{ly}" fill="{text_secondary}" font-size="12" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">{pct}%</text>'''
 
-    h = ly + 16
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 {h}" width="460" height="{h}">
-  <rect width="460" height="{h}" rx="6" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="24" fill="#3B82F6" font-size="11" font-weight="600" font-family="Inter, Segoe UI, sans-serif" letter-spacing="1">LANGUAGES</text>
-  {segments}
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
+  <defs>
+    <clipPath id="bar-clip">
+      <rect x="24" y="42" width="394" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+  <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <text x="24" y="27" fill="#3B82F6" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
+  <g clip-path="url(#bar-clip)">
+    {segments}
+  </g>
   {legend}
 </svg>'''
 
-# ── Medium RSS (best-effort) ─────────────────────────────────────────────────
 
 def fetch_medium_posts():
-    """Return list of dicts with title + link, max 5."""
-    import xml.etree.ElementTree as ET
     url = "https://medium.com/feed/@satyamvatsa810"
     try:
         req = Request(url, headers={"User-Agent": "generate_stats/1.0"})
@@ -185,41 +209,36 @@ def fetch_medium_posts():
             title_el = item.find("title")
             link_el = item.find("link")
             if title_el is not None and link_el is not None:
-                posts.append({"title": title_el.text, "link": link_el.text})
-            if len(posts) >= 5:
+                clean_link = link_el.text.split("?")[0]
+                posts.append({"title": title_el.text, "link": clean_link})
+            if len(posts) >= 3:
                 break
         return posts
     except Exception as e:
         print(f"Medium feed fetch failed: {e}", file=sys.stderr)
         return []
 
+
 def update_blog_list(readme_path, posts):
-    """Replace content between BLOG-POST-LIST markers."""
     start_marker = "<!-- BLOG-POST-LIST:START -->"
     end_marker = "<!-- BLOG-POST-LIST:END -->"
     try:
         content = readme_path.read_text(encoding="utf-8")
     except FileNotFoundError:
         return
-    if start_marker not in content:
+    if start_marker not in content or not posts:
         return
-    lines = []
-    for p in posts:
-        lines.append(f"- [{p['title']}]({p['link']})")
-    if not lines:
-        lines = ["- *No recent posts found — check back soon.*"]
+    lines = [f"- [{p['title']}]({p['link']})" for p in posts]
     replacement = start_marker + "\n" + "\n".join(lines) + "\n" + end_marker
-    import re
     new_content = re.sub(
         re.escape(start_marker) + r".*?" + re.escape(end_marker),
         replacement,
         content,
-        flags=re.DOTALL
+        flags=re.DOTALL,
     )
     readme_path.write_text(new_content, encoding="utf-8")
     print(f"Updated blog list with {len(posts)} posts.")
 
-# ── Main ─────────────────────────────────────────────────────────────────────
 
 def main():
     print("Fetching repos...")
@@ -233,20 +252,17 @@ def main():
     print(json.dumps(stats, indent=2))
 
     ASSETS.mkdir(exist_ok=True)
-
     for dark in (True, False):
         suffix = "dark" if dark else "light"
         (ASSETS / f"stats-{suffix}.svg").write_text(stats_svg(stats, dark), encoding="utf-8")
         (ASSETS / f"langs-{suffix}.svg").write_text(langs_svg(stats, dark), encoding="utf-8")
         print(f"Wrote stats-{suffix}.svg and langs-{suffix}.svg")
 
-    # Update Medium posts in README
-    print("Fetching Medium RSS feed...")
     posts = fetch_medium_posts()
     readme_path = Path(__file__).resolve().parent.parent / "README.md"
     update_blog_list(readme_path, posts)
-
     print("Done.")
+
 
 if __name__ == "__main__":
     main()
