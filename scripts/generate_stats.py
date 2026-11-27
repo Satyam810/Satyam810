@@ -103,12 +103,12 @@ def gather_stats(repos):
 
 
 def stats_svg(stats, dark=True):
-    bg = "#0d1117" if dark else "#ffffff"
-    cell_bg = "#161b22" if dark else "#f6f8fa"
-    text_primary = "#e6edf3" if dark else "#1f2328"
-    text_secondary = "#8b949e" if dark else "#656d76"
-    accent = "#3B82F6"
-    border = "#21262d" if dark else "#d0d7de"
+    bg = "#0b1220" if dark else "#f8fafc"
+    cell_bg = "#0f172a" if dark else "#ffffff"
+    text_primary = "#f8fafc" if dark else "#0f172a"
+    text_secondary = "#94a3b8" if dark else "#64748b"
+    accent = "#10B981" if dark else "#059669"
+    border = "#1e293b" if dark else "#e2e8f0"
 
     cards = [
         ("PUBLIC REPOS", str(stats["public_repos"]), 24, 42),
@@ -134,20 +134,21 @@ def stats_svg(stats, dark=True):
 
 
 def langs_svg(stats, dark=True):
-    bg = "#0d1117" if dark else "#ffffff"
-    text_primary = "#e6edf3" if dark else "#1f2328"
-    text_secondary = "#8b949e" if dark else "#656d76"
-    border = "#21262d" if dark else "#d0d7de"
+    bg = "#0b1220" if dark else "#f8fafc"
+    text_primary = "#f8fafc" if dark else "#0f172a"
+    text_secondary = "#94a3b8" if dark else "#64748b"
+    accent = "#06B6D4" if dark else "#0891b2"
+    border = "#1e293b" if dark else "#e2e8f0"
 
     colors = {
-        "Python": "#3572A5",
-        "JavaScript": "#f1e05a",
-        "TypeScript": "#3178c6",
-        "Jupyter Notebook": "#DA5B0B",
-        "HTML": "#e34c26",
+        "Python": "#10B981",
+        "JavaScript": "#f59e0b",
+        "TypeScript": "#06B6D4",
+        "Jupyter Notebook": "#fb923c",
+        "HTML": "#f43f5e",
         "CSS": "#8B5CF6",
-        "C++": "#f34b7d",
-        "Other": "#8b949e",
+        "C++": "#ec4899",
+        "Other": "#64748b",
     }
 
     total = sum(stats["languages"].values()) or 1
@@ -190,7 +191,7 @@ def langs_svg(stats, dark=True):
     </clipPath>
   </defs>
   <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="27" fill="#3B82F6" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
+  <text x="24" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
   <g clip-path="url(#bar-clip)">
     {segments}
   </g>

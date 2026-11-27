@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 64" width="900" height="64">
+  <defs>
+    <linearGradient id="f-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M 0 36 Q 225 12 450 36 T 900 28" fill="none" stroke="url(#f-light)" stroke-width="1.5"/>
+  <text x="450" y="54" text-anchor="middle" fill="#64748b" font-size="11" font-family="JetBrains Mono, Consolas, monospace">BUILT WITH SELF-HOSTED SVGS · SATYAM KUMAR</text>
+</svg>

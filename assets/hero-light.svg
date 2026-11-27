@@ -1,85 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
   <defs>
     <style>
       @media (prefers-reduced-motion: reduce) {
-        .diag, .node, .pulse, .vec { animation: none !important; }
+        .wave, .orb { animation: none !important; }
       }
       text { font-family: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif; }
       .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace; }
-      .name { font-size: 38px; font-weight: 700; fill: #1f2328; letter-spacing: -0.5px; }
-      .tagline { font-size: 15px; font-weight: 400; fill: #656d76; }
-      .pill-text { font-size: 10.5px; font-weight: 600; fill: #2563EB; letter-spacing: 0.8px; }
-      .label { font-size: 10px; fill: #656d76; }
-      .diag { animation: diagPulse 7s ease-in-out infinite; }
-      .diag-2 { animation-delay: -1.2s; }
-      .diag-3 { animation-delay: -2.4s; }
-      .diag-4 { animation-delay: -3.6s; }
-      @keyframes diagPulse {
-        0%, 100% { opacity: 0.6; }
-        50% { opacity: 1; }
+      .name { font-size: 40px; font-weight: 700; fill: #0f172a; letter-spacing: -0.8px; }
+      .sub { font-size: 14.5px; font-weight: 400; fill: #475569; }
+      .pill { font-size: 10.5px; font-weight: 600; fill: #059669; letter-spacing: 0.9px; }
+      .orb { animation: floatOrb 8s ease-in-out infinite; }
+      .orb2 { animation: floatOrb 10s ease-in-out infinite reverse; }
+      @keyframes floatOrb {
+        0%, 100% { transform: translate(0, 0); opacity: 0.16; }
+        50% { transform: translate(-8px, 6px); opacity: 0.28; }
       }
-      .pulse { animation: glow 8s ease-in-out infinite; }
-      @keyframes glow {
-        0%, 100% { opacity: 0.1; }
-        50% { opacity: 0.2; }
-      }
-      .vec {
-        stroke-dasharray: 4 4;
-        animation: dash 9s linear infinite;
-      }
-      @keyframes dash {
-        to { stroke-dashoffset: -32; }
+      .wave { animation: waveShift 9s ease-in-out infinite; }
+      @keyframes waveShift {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.65; }
       }
     </style>
-    <pattern id="dots-light" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.9" fill="#d0d7de" opacity="0.65"/>
+    <linearGradient id="bg-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <radialGradient id="em-glow-l">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cy-glow-l">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke-grad-l" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#059669" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0891b2" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid-l" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#cbd5e1" stroke-width="0.6" opacity="0.45"/>
     </pattern>
-    <radialGradient id="g1-light"><stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/><stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2-light"><stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.18"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
   </defs>
 
-  <rect width="900" height="210" fill="#ffffff" rx="8" stroke="#d0d7de" stroke-width="1"/>
-  <rect width="900" height="210" fill="url(#dots-light)" rx="8"/>
+  <rect width="900" height="220" rx="10" fill="url(#bg-l)" stroke="#e2e8f0" stroke-width="1"/>
+  <rect width="900" height="220" rx="10" fill="url(#grid-l)"/>
 
-  <g class="pulse">
-    <circle cx="745" cy="95" r="110" fill="url(#g1-light)"/>
-    <circle cx="820" cy="145" r="75" fill="url(#g2-light)"/>
-  </g>
+  <circle class="orb" cx="240" cy="40" r="150" fill="url(#em-glow-l)"/>
+  <circle class="orb2" cx="680" cy="180" r="160" fill="url(#cy-glow-l)"/>
 
-  <rect x="48" y="34" width="268" height="24" rx="12" fill="#f6f8fa" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="1"/>
-  <circle cx="62" cy="46" r="3.5" fill="#2563EB"/>
-  <text x="73" y="50" class="mono pill-text">B.TECH CSE (AI &amp; ML) · OPEN TO ROLES</text>
+  <path class="wave" d="M 0 178 Q 225 148 450 174 T 900 162" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1.5"/>
+  <path class="wave" d="M 0 190 Q 260 165 510 186 T 900 176" fill="none" stroke="url(#stroke-grad-l)" stroke-width="1" opacity="0.5"/>
 
-  <text x="48" y="106" class="name">Satyam Kumar</text>
-  <text x="48" y="138" class="tagline">AI/ML engineer — building vision-language models, legal AI, and developer tools.</text>
-  <text x="48" y="172" class="mono label">CO-FOUNDER @COURAGE-LIBRARY · LPU PHAGWARA</text>
+  <g transform="translate(450, 0)" text-anchor="middle">
+    <rect x="-152" y="34" width="304" height="24" rx="12" fill="#ffffff" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+    <text x="0" y="50" class="mono pill">AI / ML ENGINEER · CO-FOUNDER @COURAGE-LIBRARY</text>
 
-  <g transform="translate(690, 44)">
-    <text x="0" y="-8" class="mono label">EMBEDDING ALIGNMENT</text>
-    <rect x="-8" y="0" width="156" height="128" rx="6" fill="#ffffff" fill-opacity="0.88" stroke="#d0d7de" stroke-width="1"/>
-    <line class="vec" x1="-38" y1="36" x2="-8" y2="36" stroke="#3B82F6" stroke-width="1.2" opacity="0.65"/>
-    <line class="vec" x1="-38" y1="84" x2="-8" y2="84" stroke="#8B5CF6" stroke-width="1.2" opacity="0.65"/>
-    <circle cx="-42" cy="36" r="3" fill="#3B82F6" opacity="0.85"/>
-    <circle cx="-42" cy="84" r="3" fill="#8B5CF6" opacity="0.85"/>
-
-    <rect class="diag" x="10" y="14" width="24" height="22" rx="3" fill="#3B82F6"/>
-    <rect x="42" y="14" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="74" y="14" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="106" y="14" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-
-    <rect x="10" y="42" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect class="diag diag-2" x="42" y="42" width="24" height="22" rx="3" fill="#6366F1"/>
-    <rect x="74" y="42" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="106" y="42" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-
-    <rect x="10" y="70" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="42" y="70" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect class="diag diag-3" x="74" y="70" width="24" height="22" rx="3" fill="#8B5CF6"/>
-    <rect x="106" y="70" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-
-    <rect x="10" y="98" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="42" y="98" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect x="74" y="98" width="24" height="22" rx="3" fill="#f6f8fa" stroke="#d0d7de"/>
-    <rect class="diag diag-4" x="106" y="98" width="24" height="22" rx="3" fill="#3B82F6"/>
+    <text x="0" y="108" class="name">Satyam Kumar</text>
+    <text x="0" y="138" class="sub">Vision-Language Models · Legal AI · Developer Tools · B.Tech CSE (AI &amp; ML)</text>
   </g>
 </svg>
