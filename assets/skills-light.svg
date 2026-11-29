@@ -3,12 +3,15 @@
     <style>
       @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
       .dot { animation: pulseDot 3.6s ease-in-out infinite; }
+      .d1 { animation-delay: -0.9s; }
+      .d2 { animation-delay: -1.8s; }
+      .d3 { animation-delay: -2.7s; }
       @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     </style>
   </defs>
   <rect width="900" height="290" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
   <rect x="24" y="20" width="418" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <circle class="dot" style="animation-delay:-0.0s" cx="44" cy="42" r="3.5" fill="#10B981"/>
+  <circle class="dot d0" cx="44" cy="42" r="3.5" fill="#10B981"/>
   <text x="55" y="46" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">LANGUAGES</text>
   <g>
     <rect x="40" y="64" width="69" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
@@ -23,7 +26,7 @@
     <text x="69.0" y="115" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500" font-family="Inter, Segoe UI, sans-serif">SQL</text>
   </g>
   <rect x="458" y="20" width="418" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <circle class="dot" style="animation-delay:-0.8s" cx="478" cy="42" r="3.5" fill="#06B6D4"/>
+  <circle class="dot d1" cx="478" cy="42" r="3.5" fill="#06B6D4"/>
   <text x="489" y="46" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">ML &amp; DEEP LEARNING</text>
   <g>
     <rect x="474" y="64" width="76" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
@@ -38,7 +41,7 @@
     <text x="505.0" y="115" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500" font-family="Inter, Segoe UI, sans-serif">FAISS</text>
   </g>
   <rect x="24" y="152" width="418" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <circle class="dot" style="animation-delay:-1.6s" cx="44" cy="174" r="3.5" fill="#10B981"/>
+  <circle class="dot d2" cx="44" cy="174" r="3.5" fill="#10B981"/>
   <text x="55" y="178" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">LLM &amp; GENAI</text>
   <g>
     <rect x="40" y="196" width="105" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
@@ -53,7 +56,7 @@
     <text x="85.0" y="247" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Streamlit</text>
   </g>
   <rect x="458" y="152" width="418" height="118" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <circle class="dot" style="animation-delay:-2.4s" cx="478" cy="174" r="3.5" fill="#06B6D4"/>
+  <circle class="dot d3" cx="478" cy="174" r="3.5" fill="#06B6D4"/>
   <text x="489" y="178" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">BACKEND &amp; INFRA</text>
   <g>
     <rect x="474" y="196" width="76" height="26" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
