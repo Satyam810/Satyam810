@@ -36,35 +36,28 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 </a>
 </div>
 
-<div align="center">
-<a href="https://github.com/Satyam810/BhojpuriGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-gpt-dark.svg"><img src="assets/proj-gpt-light.svg" alt="BhojpuriGPT: 6.0M-parameter Bhojpuri LLaMA pretraining" width="49%"></picture></a>
-<a href="https://github.com/Satyam810/BhojpuriCorpus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-corpus-dark.svg"><img src="assets/proj-corpus-light.svg" alt="BhojpuriCorpus: 386K+ docs and ~25M tokens monolingual dataset" width="49%"></picture></a>
-</div>
+<br/>
+
+- **[BhojpuriGPT](https://github.com/Satyam810/BhojpuriGPT)** — From-scratch pretraining of a 6.0M-parameter Bhojpuri LLaMA language model on BhojpuriCorpus, documenting the end-to-end LLM lifecycle · `Python` `PyTorch` `LLaMA` `Jupyter`
+- **[BhojpuriCorpus](https://github.com/Satyam810/BhojpuriCorpus)** — Cleaned and deduplicated monolingual pretraining dataset for Bhojpuri (`bho`) with 386K+ documents and ~25M tokens · `Dataset` `Indic NLP`
 
 <br/>
 
 ## 💡 Selected Work
 
-<div align="center">
-<a href="https://github.com/Satyam810/LexAi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-lexai-dark.svg"><img src="assets/sel-lexai-light.svg" alt="LexAI: Semantic legal research using LegalBERT + FAISS" width="49%"></picture></a>
-<a href="https://github.com/Satyam810/nova-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-nova-dark.svg"><img src="assets/sel-nova-light.svg" alt="nova-agent: Industrial RAG chatbot via Telegram" width="49%"></picture></a>
-</div>
-
-<div align="center">
-<a href="https://github.com/Satyam810/TapNTray"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-tapntray-dark.svg"><img src="assets/sel-tapntray-light.svg" alt="TapNTray: WhatsApp campus food pre-ordering backend" width="49%"></picture></a>
-<a href="https://github.com/Satyam810/safe-text-monitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-safetm-dark.svg"><img src="assets/sel-safetm-light.svg" alt="safe-text-monitor: Real-time harmful text detection API" width="49%"></picture></a>
-</div>
+- **[LexAI](https://github.com/Satyam810/LexAi)** — Semantic legal research over Indian court judgments using LegalBERT + FAISS · [Live Demo](https://huggingface.co/spaces/Satyam810/lexai) · `Python` `LegalBERT` `FAISS` `Streamlit`
+- **[nova-agent](https://github.com/Satyam810/nova-agent)** — Industrial RAG chatbot answering machine questions from PDF manuals via Telegram · `n8n` `OpenAI` `pgvector` `Telegram`
+- **[TapNTray](https://github.com/Satyam810/TapNTray)** — WhatsApp campus food pre-ordering backend with vendor dashboard and Razorpay integration · `FastAPI` `SQLAlchemy` `PostgreSQL`
+- **[safe-text-monitor](https://github.com/Satyam810/safe-text-monitor)** — Real-time harmful text detection API and moderation dashboard · `Python` `LinearSVC` `FastAPI` `Docker`
 
 <br/>
 
 ## 🛠️ Technical Skills
 
-<div align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
-  <img src="assets/skills-light.svg" alt="Technical skills: Languages, ML and Deep Learning, LLM and GenAI, Backend and Infra" width="100%">
-</picture>
-</div>
+**Languages** · `Python` `TypeScript` `JavaScript` `C++` `SQL`  
+**ML & Deep Learning** · `PyTorch` `TensorFlow` `scikit-learn` `OpenCV` `FAISS`  
+**LLM & GenAI** · `HuggingFace` `LangChain` `Groq` `Ollama` `Streamlit`  
+**Backend & Infra** · `FastAPI` `Django` `PostgreSQL` `Docker` `GitHub Actions`
 
 <br/>
 
@@ -89,16 +82,8 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 🎓 Education &amp; Competitive Programming
 
-<div align="center">
-<a href="https://leetcode.com/satyam810">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/edu-dark.svg">
-  <img src="assets/edu-light.svg" alt="Education: B.Tech CSE (AI and ML) at LPU, Co-founder at Courage-Library, Competitive Programming on LeetCode in Python and C++" width="100%">
-</picture>
-</a>
-</div>
-
-<br/>
+**B.Tech CSE (AI & ML)** · Lovely Professional University *(Final Year)* · Co-founder [@Courage-Library](https://github.com/Courage-Library)  
+Competitive Programming: [LeetCode (`satyam810`)](https://leetcode.com/satyam810) · [DSA Solutions (`Python` & `C++`)](https://github.com/Satyam810/leetcode-solutions)
 
 <div align="center">
 
