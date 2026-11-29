@@ -77,10 +77,12 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 🛠️ Technical Skills
 
+<div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg?v=2">
-  <img src="assets/skills-light.svg?v=2" alt="Technical skills: Languages, ML and Deep Learning, LLM and GenAI, Backend and Infra" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <img src="assets/skills-light.svg" alt="Technical skills: Languages, ML and Deep Learning, LLM and GenAI, Backend and Infra" width="100%">
 </picture>
+</div>
 
 <br/>
 
