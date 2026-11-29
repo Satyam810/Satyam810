@@ -27,27 +27,19 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 🚀 What I'm Building
 
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Satyam810/Building-CLIP-From-Scratch">Building-CLIP-From-Scratch</a> <sub><img src="https://img.shields.io/badge/PYTORCH-10B981?style=flat-square" alt="PyTorch" /></sub></h3>
-<p align="center">
-  <img src="assets/clip-sim.svg" alt="Animated CLIP similarity matrix showing diagonal image-text alignment" width="190" />
-</p>
-<p>From-scratch PyTorch CLIP with custom ViT encoder, masked text Transformer, InfoNCE / SigLIP / Triplet losses, 5 presets, and CIFAR-10 zero-shot eval. Zero dependency on <code>transformers</code> or <code>open_clip</code>.</p>
-<code>Python</code> <code>PyTorch</code> <code>ViT</code> <code>Jupyter</code> · <a href="https://medium.com/@satyamvatsa810/building-clip-from-scratch-with-pytorch-a-step-by-step-guide-to-vision-language-models-56adba1c4112">Article</a>
-</td>
-<td width="50%" valign="top">
-<h3><a href="https://github.com/Satyam810/LexAi">LexAI</a> <sub><img src="https://img.shields.io/badge/LIVE%20ON%20HF-06B6D4?style=flat-square" alt="Live on HuggingFace" /></sub></h3>
-<p>Semantic search engine over Indian court judgments using LegalBERT embeddings and FAISS. Finds similar past rulings, explains why they match, and flags legal inconsistencies without LLM hallucinations.</p>
-<code>Python</code> <code>LegalBERT</code> <code>FAISS</code> <code>Streamlit</code> · <a href="https://huggingface.co/spaces/Satyam810/lexai">Live Demo</a>
-<br/><br/>
-<h3><a href="https://github.com/Satyam810/ContextOS">ContextOS</a> <sub><img src="https://img.shields.io/badge/CHROME%20MV3-0F172A?style=flat-square" alt="Chrome MV3" /></sub></h3>
-<p>Chrome extension giving ChatGPT, Claude, Gemini, DeepSeek, and Perplexity a shared local project memory powered by Groq.</p>
-<code>JavaScript</code> <code>Chrome MV3</code> <code>Groq API</code>
-</td>
-</tr>
-</table>
+<div align="center">
+<a href="https://github.com/Satyam810/Building-CLIP-From-Scratch">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/proj-clip-dark.svg">
+  <img src="assets/proj-clip-light.svg" alt="Building-CLIP-From-Scratch: PyTorch CLIP with custom ViT, byte-level tokenizer, InfoNCE/SigLIP/Triplet ablations" width="100%">
+</picture>
+</a>
+</div>
+
+<div align="center">
+<a href="https://github.com/Satyam810/BhojpuriGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-gpt-dark.svg"><img src="assets/proj-gpt-light.svg" alt="BhojpuriGPT: 6.0M-parameter Bhojpuri LLaMA pretraining" width="49%"></picture></a>
+<a href="https://github.com/Satyam810/BhojpuriCorpus"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/proj-corpus-dark.svg"><img src="assets/proj-corpus-light.svg" alt="BhojpuriCorpus: 386K+ docs and ~25M tokens monolingual dataset" width="49%"></picture></a>
+</div>
 
 <br/>
 
