@@ -102,51 +102,30 @@ def gather_stats(repos):
     }
 
 
-def stats_svg(stats, dark=True):
+def activity_svg(stats, dark=True):
     bg = "#0b1220" if dark else "#f8fafc"
     cell_bg = "#0f172a" if dark else "#ffffff"
     text_primary = "#f8fafc" if dark else "#0f172a"
     text_secondary = "#94a3b8" if dark else "#64748b"
-    accent = "#10B981" if dark else "#059669"
+    emerald = "#10B981" if dark else "#059669"
+    cyan = "#06B6D4" if dark else "#0891b2"
     border = "#1e293b" if dark else "#e2e8f0"
 
     cards = [
-        ("PUBLIC REPOS", str(stats["public_repos"]), 24, 42),
-        ("PYTHON / ML REPOS", str(stats["aiml_repos"]), 230, 42),
-        ("COMMITS (90D)", str(stats["recent_commits_90d"]), 24, 110),
-        ("LATEST PUSH", stats["latest_push"], 230, 110),
+        ("PUBLIC REPOS", str(stats["public_repos"]), 24, 52),
+        ("PYTHON / ML REPOS", str(stats["aiml_repos"]), 228, 52),
+        ("COMMITS (90D)", str(stats["recent_commits_90d"]), 24, 122),
+        ("LATEST PUSH", stats["latest_push"], 228, 122),
     ]
 
     cells = ""
     for label, val, x, y in cards:
         font_sz = "22" if len(val) <= 6 else "16"
-        val_y = y + 40 if len(val) <= 6 else y + 38
+        val_y = y + 41 if len(val) <= 6 else y + 39
         cells += f'''
-  <rect x="{x}" y="{y}" width="188" height="54" rx="6" fill="{cell_bg}" stroke="{border}" stroke-width="1"/>
-  <text x="{x + 14}" y="{y + 18}" fill="{text_secondary}" font-size="10" font-weight="600" letter-spacing="0.6" font-family="JetBrains Mono, Consolas, monospace">{label}</text>
+  <rect x="{x}" y="{y}" width="188" height="56" rx="7" fill="{cell_bg}" stroke="{border}" stroke-width="1"/>
+  <text x="{x + 14}" y="{y + 19}" fill="{text_secondary}" font-size="10" font-weight="600" letter-spacing="0.6" font-family="JetBrains Mono, Consolas, monospace">{label}</text>
   <text x="{x + 14}" y="{val_y}" fill="{text_primary}" font-size="{font_sz}" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{val}</text>'''
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
-  <defs>
-    <style>
-      @media (prefers-reduced-motion: reduce) {{ .live {{ animation: none !important; }} }}
-      .live {{ animation: livePulse 2.8s ease-in-out infinite; }}
-      @keyframes livePulse {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
-    </style>
-  </defs>
-  <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <circle class="live" cx="28" cy="23" r="3.5" fill="{accent}"/>
-  <text x="38" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">ACTIVITY</text>
-  {cells}
-</svg>'''
-
-
-def langs_svg(stats, dark=True):
-    bg = "#0b1220" if dark else "#f8fafc"
-    text_primary = "#f8fafc" if dark else "#0f172a"
-    text_secondary = "#94a3b8" if dark else "#64748b"
-    accent = "#06B6D4" if dark else "#0891b2"
-    border = "#1e293b" if dark else "#e2e8f0"
 
     colors = {
         "Python": "#10B981",
@@ -170,13 +149,14 @@ def langs_svg(stats, dark=True):
     if other_bytes > 0:
         major.append(("Other", other_bytes))
 
-    bar_w = 394
+    bar_x = 468
+    bar_w = 408
     segments = ""
-    x = 24
+    x = bar_x
     for i, (lang, b) in enumerate(major):
-        w = bar_w - (x - 24) if i == len(major) - 1 else max(4, round(b / total * bar_w))
+        w = (bar_x + bar_w - x) if i == len(major) - 1 else max(4, round(b / total * bar_w))
         c = colors.get(lang, "#8b949e")
-        segments += f'<rect x="{x}" y="42" width="{w}" height="10" fill="{c}"/>'
+        segments += f'<rect x="{x}" y="54" width="{w}" height="10" fill="{c}"/>'
         x += w
 
     legend = ""
@@ -185,19 +165,21 @@ def langs_svg(stats, dark=True):
         c = colors.get(lang, "#8b949e")
         col = i % 2
         row = i // 2
-        lx = 24 if col == 0 else 230
-        ly = 84 + row * 32
+        lx = 468 if col == 0 else 680
+        ly = 94 + row * 34
         legend += f'''
   <circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{c}"/>
   <text x="{lx + 16}" y="{ly}" fill="{text_primary}" font-size="12" font-family="Inter, Segoe UI, sans-serif">{lang}</text>
-  <text x="{lx + 186}" y="{ly}" fill="{text_secondary}" font-size="12" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">{pct}%</text>'''
+  <text x="{lx + 194}" y="{ly}" fill="{text_secondary}" font-size="12" font-family="JetBrains Mono, Consolas, monospace" text-anchor="end">{pct}%</text>'''
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 184" width="442" height="184">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 202" width="900" height="202">
   <defs>
     <style>
-      @media (prefers-reduced-motion: reduce) {{ .bar-fill {{ animation: none !important; }} }}
+      @media (prefers-reduced-motion: reduce) {{ .live, .bar-fill {{ animation: none !important; }} }}
+      .live {{ animation: livePulse 2.8s ease-in-out infinite; }}
+      @keyframes livePulse {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
       .bar-fill {{
-        transform-origin: 24px 42px;
+        transform-origin: {bar_x}px 54px;
         animation: growBar 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }}
       @keyframes growBar {{
@@ -206,11 +188,16 @@ def langs_svg(stats, dark=True):
       }}
     </style>
     <clipPath id="bar-clip">
-      <rect x="24" y="42" width="394" height="10" rx="5"/>
+      <rect x="{bar_x}" y="54" width="{bar_w}" height="10" rx="5"/>
     </clipPath>
   </defs>
-  <rect width="442" height="184" rx="8" fill="{bg}" stroke="{border}" stroke-width="1"/>
-  <text x="24" y="27" fill="{accent}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
+  <rect width="900" height="202" rx="10" fill="{bg}" stroke="{border}" stroke-width="1"/>
+  <circle class="live" cx="29" cy="29" r="3.5" fill="{emerald}"/>
+  <text x="40" y="33" fill="{emerald}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">ACTIVITY</text>
+  {cells}
+  <line x1="442" y1="22" x2="442" y2="180" stroke="{border}" stroke-width="1"/>
+  <circle class="live" cx="473" cy="29" r="3.5" fill="{cyan}"/>
+  <text x="484" y="33" fill="{cyan}" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
   <g clip-path="url(#bar-clip)">
     <g class="bar-fill">
       {segments}
@@ -276,9 +263,8 @@ def main():
     ASSETS.mkdir(exist_ok=True)
     for dark in (True, False):
         suffix = "dark" if dark else "light"
-        (ASSETS / f"stats-{suffix}.svg").write_text(stats_svg(stats, dark), encoding="utf-8")
-        (ASSETS / f"langs-{suffix}.svg").write_text(langs_svg(stats, dark), encoding="utf-8")
-        print(f"Wrote stats-{suffix}.svg and langs-{suffix}.svg")
+        (ASSETS / f"activity-{suffix}.svg").write_text(activity_svg(stats, dark), encoding="utf-8")
+        print(f"Wrote activity-{suffix}.svg")
 
     posts = fetch_medium_posts()
     readme_path = Path(__file__).resolve().parent.parent / "README.md"

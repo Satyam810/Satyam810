@@ -96,41 +96,27 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 📊 GitHub Activity
 
-<table width="100%">
-<tr>
-<td width="50%" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-    <img src="assets/stats-light.svg" alt="GitHub activity stats" width="430">
-  </picture>
-</td>
-<td width="50%" align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/langs-dark.svg">
-    <img src="assets/langs-light.svg" alt="Language breakdown" width="430">
-  </picture>
-</td>
-</tr>
-</table>
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img src="assets/activity-light.svg" alt="GitHub activity stats and language breakdown" width="100%">
+</picture>
+</div>
 
-<sub>Self-hosted SVGs updated daily via <a href=".github/workflows/update-profile.yml">update-profile.yml</a> — zero third-party stat services.</sub>
-
-<br/><br/>
+<br/>
 
 ## 🎓 Education &amp; Competitive Programming
 
-<table width="100%">
-<tr>
-<td valign="middle">
-<b>B.Tech CSE (AI &amp; ML)</b> · Lovely Professional University<br/>
-<sub>Final Year · Co-founder @Courage-Library</sub>
-</td>
-<td valign="middle" align="right">
-<a href="https://leetcode.com/satyam810"><img src="https://img.shields.io/badge/LeetCode-satyam810-FFA116?style=flat-square&logo=leetcode&logoColor=black" alt="LeetCode" /></a>
-<a href="https://github.com/Satyam810/leetcode-solutions"><img src="https://img.shields.io/badge/DSA%20Focus-Python%20%26%20C%2B%2B-10B981?style=flat-square" alt="DSA Focus" /></a>
-</td>
-</tr>
-</table>
+<div align="center">
+<a href="https://leetcode.com/satyam810">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/edu-dark.svg">
+  <img src="assets/edu-light.svg" alt="Education: B.Tech CSE (AI and ML) at LPU, Co-founder at Courage-Library, Competitive Programming on LeetCode in Python and C++" width="100%">
+</picture>
+</a>
+</div>
+
+<br/>
 
 <div align="center">
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 126" width="900" height="126">
+  <defs>
+    <style>
+      @media (prefers-reduced-motion: reduce) { .dot { animation: none !important; } }
+      .dot { animation: pulseDot 3.6s ease-in-out infinite; }
+      .d2 { animation-delay: -1.8s; }
+      @keyframes pulseDot { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+  <rect width="900" height="126" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- Left: Education & Leadership -->
+  <rect x="20" y="18" width="528" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle class="dot" cx="40" cy="40" r="3.5" fill="#059669"/>
+  <text x="51" y="44" fill="#059669" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">EDUCATION &amp; LEADERSHIP</text>
+  <text x="36" y="70" fill="#0f172a" font-size="15.5" font-weight="700" font-family="Inter, Segoe UI, sans-serif">B.Tech CSE (AI &amp; ML) · Lovely Professional University</text>
+  <text x="36" y="92" fill="#64748b" font-size="12.5" font-weight="400" font-family="Inter, Segoe UI, sans-serif">Final Year · Co-founder @Courage-Library</text>
+
+  <!-- Right: Competitive Programming -->
+  <rect x="564" y="18" width="316" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <circle class="dot d2" cx="584" cy="40" r="3.5" fill="#0891b2"/>
+  <text x="595" y="44" fill="#0891b2" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">COMPETITIVE PROGRAMMING</text>
+
+  <rect x="580" y="60" width="146" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="595" cy="75" r="3.5" fill="#f59e0b"/>
+  <text x="606" y="79" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">LeetCode · satyam810</text>
+
+  <rect x="736" y="60" width="128" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <circle cx="751" cy="75" r="3.5" fill="#059669"/>
+  <text x="762" y="79" fill="#0f172a" font-size="12" font-weight="600" font-family="Inter, Segoe UI, sans-serif">Python &amp; C++</text>
+</svg>
