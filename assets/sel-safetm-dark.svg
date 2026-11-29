@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 442 194" width="442" height="194">
+  <defs>
+    <style>
+      @media (prefers-reduced-motion: reduce) { .dot, .ring { animation: none !important; } }
+      .dot { animation: pulseDot 3.2s ease-in-out infinite; }
+      @keyframes pulseDot { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+      .ring { transform-origin: 404px 36px; animation: ringPulse 4.5s ease-in-out infinite; }
+      @keyframes ringPulse { 0%, 100% { opacity: 0.15; transform: scale(0.9); } 50% { opacity: 0.45; transform: scale(1.1); } }
+    </style>
+  </defs>
+  <rect width="442" height="194" rx="10" fill="#0b1220" stroke="#1e293b" stroke-width="1"/>
+  <circle class="ring" cx="404" cy="36" r="16" fill="none" stroke="#06B6D4" stroke-width="1"/>
+  <circle class="dot" cx="28" cy="28" r="3.5" fill="#06B6D4"/>
+  <text x="39" y="32" fill="#06B6D4" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">NLP MODERATION · DOCKERIZED</text>
+  <text x="24" y="64" fill="#f8fafc" font-size="20" font-weight="700" font-family="Inter, Segoe UI, sans-serif">safe-text-monitor</text>
+  <text x="24" y="92" fill="#94a3b8" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">Real-time harmful text detection API and</text>
+  <text x="24" y="111" fill="#94a3b8" font-size="12.5" font-family="Inter, Segoe UI, sans-serif">moderation dashboard with LinearSVC + TF-IDF.</text>
+  <rect x="24" y="148" width="62" height="24" rx="6" fill="#162032" stroke="#243247" stroke-width="1"/><text x="55.0" y="164" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Python</text><rect x="94" y="148" width="103" height="24" rx="6" fill="#162032" stroke="#243247" stroke-width="1"/><text x="145.5" y="164" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="500" font-family="Inter, Segoe UI, sans-serif">scikit-learn</text><rect x="205" y="148" width="69" height="24" rx="6" fill="#162032" stroke="#243247" stroke-width="1"/><text x="239.5" y="164" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="500" font-family="Inter, Segoe UI, sans-serif">FastAPI</text><rect x="282" y="148" width="62" height="24" rx="6" fill="#162032" stroke="#243247" stroke-width="1"/><text x="313.0" y="164" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Docker</text>
+</svg>

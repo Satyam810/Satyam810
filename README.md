@@ -45,25 +45,15 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 💡 Selected Work
 
-<table width="100%">
-<tr>
-<td width="33%" valign="top">
-<h4><a href="https://github.com/Satyam810/leetcode-companion">leetcode-companion</a></h4>
-<p>Auto-solve trigger pipeline for LeetCode with interactive AI guidance powered by Groq LLaMA 3.3 and automatic GitHub sync.</p>
-<code>JavaScript</code> <code>Groq</code> <code>LLaMA 3.3</code> · ⭐ 1
-</td>
-<td width="33%" valign="top">
-<h4><a href="https://github.com/Satyam810/safe-text-monitor">safe-text-monitor</a></h4>
-<p>Supervised ML text classifier for women's safety and real-time alert monitoring, packaged with Docker.</p>
-<code>Python</code> <code>scikit-learn</code> <code>Docker</code>
-</td>
-<td width="33%" valign="top">
-<h4><a href="https://github.com/Satyam810/DSA_VISUALIZER">DSA_VISUALIZER</a></h4>
-<p>Interactive step-by-step visualizer for sorting algorithms, graph traversals, and tree operations.</p>
-<code>TypeScript</code> <code>Next.js</code> <code>Tailwind</code>
-</td>
-</tr>
-</table>
+<div align="center">
+<a href="https://github.com/Satyam810/LexAi"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-lexai-dark.svg"><img src="assets/sel-lexai-light.svg" alt="LexAI: Semantic legal research using LegalBERT + FAISS" width="49%"></picture></a>
+<a href="https://github.com/Satyam810/nova-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-nova-dark.svg"><img src="assets/sel-nova-light.svg" alt="nova-agent: Industrial RAG chatbot via Telegram" width="49%"></picture></a>
+</div>
+
+<div align="center">
+<a href="https://github.com/Satyam810/TapNTray"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-tapntray-dark.svg"><img src="assets/sel-tapntray-light.svg" alt="TapNTray: WhatsApp campus food pre-ordering backend" width="49%"></picture></a>
+<a href="https://github.com/Satyam810/safe-text-monitor"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sel-safetm-dark.svg"><img src="assets/sel-safetm-light.svg" alt="safe-text-monitor: Real-time harmful text detection API" width="49%"></picture></a>
+</div>
 
 <br/>
 
