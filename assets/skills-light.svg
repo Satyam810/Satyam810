@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 136" width="900" height="136">
+  <rect x="20" y="10" width="24" height="2.5" rx="1.25" fill="#10B981"/>
+  <text x="20" y="30" fill="#656d76" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">LANGUAGES</text>
+  <text x="20" y="54" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Python</text>
+  <text x="20" y="76" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">TypeScript</text>
+  <text x="20" y="98" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">JavaScript</text>
+  <text x="20" y="120" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">C++ · SQL</text>
+  <line x1="225" y1="8" x2="225" y2="128" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="245" y="10" width="24" height="2.5" rx="1.25" fill="#06B6D4"/>
+  <text x="245" y="30" fill="#656d76" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">ML &amp; DEEP LEARNING</text>
+  <text x="245" y="54" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">PyTorch</text>
+  <text x="245" y="76" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">TensorFlow</text>
+  <text x="245" y="98" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">scikit-learn</text>
+  <text x="245" y="120" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">OpenCV · FAISS</text>
+  <line x1="450" y1="8" x2="450" y2="128" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="470" y="10" width="24" height="2.5" rx="1.25" fill="#10B981"/>
+  <text x="470" y="30" fill="#656d76" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">LLM &amp; GENAI</text>
+  <text x="470" y="54" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">HuggingFace</text>
+  <text x="470" y="76" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">LangChain</text>
+  <text x="470" y="98" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Groq · Ollama</text>
+  <text x="470" y="120" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Streamlit</text>
+  <line x1="675" y1="8" x2="675" y2="128" stroke="#d0d7de" stroke-width="1"/>
+  <rect x="695" y="10" width="24" height="2.5" rx="1.25" fill="#06B6D4"/>
+  <text x="695" y="30" fill="#656d76" font-size="10.5" font-weight="600" letter-spacing="0.9" font-family="JetBrains Mono, Consolas, monospace">BACKEND &amp; INFRA</text>
+  <text x="695" y="54" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">FastAPI · Django</text>
+  <text x="695" y="76" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">PostgreSQL</text>
+  <text x="695" y="98" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">Docker</text>
+  <text x="695" y="120" fill="#1f2328" font-size="13" font-weight="500" font-family="Inter, Segoe UI, sans-serif">GitHub Actions</text>
+</svg>

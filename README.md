@@ -54,10 +54,12 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in LLMs, Vis
 
 ## 🛠️ Technical Skills
 
-**Languages** · `Python` `TypeScript` `JavaScript` `C++` `SQL`  
-**ML & Deep Learning** · `PyTorch` `TensorFlow` `scikit-learn` `OpenCV` `FAISS`  
-**LLM & GenAI** · `HuggingFace` `LangChain` `Groq` `Ollama` `Streamlit`  
-**Backend & Infra** · `FastAPI` `Django` `PostgreSQL` `Docker` `GitHub Actions`
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <img src="assets/skills-light.svg" alt="Technical Skills: Languages, ML and Deep Learning, LLM and GenAI, Backend and Infra" width="100%">
+</picture>
+</div>
 
 <br/>
 
