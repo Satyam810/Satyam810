@@ -29,10 +29,10 @@
   <text x="242" y="93" fill="#f8fafc" font-size="22" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">15</text>
   <rect x="24" y="122" width="188" height="56" rx="7" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
   <text x="38" y="141" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="0.6" font-family="JetBrains Mono, Consolas, monospace">COMMITS (90D)</text>
-  <text x="38" y="163" fill="#f8fafc" font-size="22" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">212</text>
+  <text x="38" y="163" fill="#f8fafc" font-size="22" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">217</text>
   <rect x="228" y="122" width="188" height="56" rx="7" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
   <text x="242" y="141" fill="#94a3b8" font-size="10" font-weight="600" letter-spacing="0.6" font-family="JetBrains Mono, Consolas, monospace">LATEST PUSH</text>
-  <text x="242" y="161" fill="#f8fafc" font-size="16" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Nov 29, 2026</text>
+  <text x="242" y="161" fill="#f8fafc" font-size="16" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Nov 30, 2026</text>
   <line x1="442" y1="22" x2="442" y2="180" stroke="#1e293b" stroke-width="1"/>
   <circle class="live" cx="473" cy="29" r="3.5" fill="#06B6D4"/>
   <text x="484" y="33" fill="#06B6D4" font-size="11" font-weight="600" font-family="JetBrains Mono, Consolas, monospace" letter-spacing="1">LANGUAGES</text>
