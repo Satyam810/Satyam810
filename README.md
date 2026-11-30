@@ -18,9 +18,9 @@
 <br/>
 
 <p align="center">
-Final-year <b>CSE (AI &amp; ML)</b> student at LPU and co-founder of <a href="https://github.com/Courage-Library"><b>Courage Library</b></a>. I spend most of my time writing PyTorch from scratch, building semantic retrieval systems, and shipping AI developer tools.
+Working on representation learning, low-resource LLM pretraining, and dense retrieval. Built CLIP from scratch, curated a 25M-token Bhojpuri corpus, and trained a 6M-parameter LLaMA model on top of it.
 <br/><br/>
-Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-Language Models &amp; Retrieval.
+Open to <b>ML Engineering roles</b> and <b>research internships</b> in LLMs, Vision-Language Models, and Retrieval.
 </p>
 
 <br/>
@@ -82,7 +82,7 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in Vision-La
 
 ## 🎓 Education &amp; Competitive Programming
 
-**B.Tech CSE (AI & ML)** · Lovely Professional University *(Final Year)* · Co-founder [@Courage-Library](https://github.com/Courage-Library)  
+**B.Tech CSE (AI & ML)** · Lovely Professional University *(Final Year)*  
 Competitive Programming: [LeetCode (`satyam810`)](https://leetcode.com/satyam810) · [DSA Solutions (`Python` & `C++`)](https://github.com/Satyam810/leetcode-solutions)
 
 <div align="center">
