@@ -40,6 +40,7 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in LLMs, Vis
 
 - **[BhojpuriGPT](https://github.com/Satyam810/BhojpuriGPT)** — From-scratch pretraining of a 6.0M-parameter Bhojpuri LLaMA language model on BhojpuriCorpus, documenting the end-to-end LLM lifecycle · `Python` `PyTorch` `LLaMA` `Jupyter`
 - **[BhojpuriCorpus](https://github.com/Satyam810/BhojpuriCorpus)** — Cleaned and deduplicated monolingual pretraining dataset for Bhojpuri (`bho`) with 386,032 documents and ~24.97M estimated tokens · `Dataset` `Indic NLP`
+- **Punar AI** - Ongoing AI research project.
 
 <br/>
 
