@@ -18,7 +18,7 @@
 <br/>
 
 <p align="center">
-Working on representation learning, low-resource LLM pretraining, and dense retrieval. Built CLIP from scratch, curated a 25M-token Bhojpuri corpus, and trained a 6M-parameter LLaMA model on top of it.
+Working on representation learning, low-resource LLM pretraining, and dense retrieval. Built CLIP from scratch, curated a 386,032-document Bhojpuri corpus (~24.97M estimated tokens), and trained a 6M-parameter LLaMA model on top of it.
 <br/><br/>
 Open to <b>ML Engineering roles</b> and <b>research internships</b> in LLMs, Vision-Language Models, and Retrieval.
 </p>
@@ -39,16 +39,24 @@ Open to <b>ML Engineering roles</b> and <b>research internships</b> in LLMs, Vis
 <br/>
 
 - **[BhojpuriGPT](https://github.com/Satyam810/BhojpuriGPT)** — From-scratch pretraining of a 6.0M-parameter Bhojpuri LLaMA language model on BhojpuriCorpus, documenting the end-to-end LLM lifecycle · `Python` `PyTorch` `LLaMA` `Jupyter`
-- **[BhojpuriCorpus](https://github.com/Satyam810/BhojpuriCorpus)** — Cleaned and deduplicated monolingual pretraining dataset for Bhojpuri (`bho`) with 386K+ documents and ~25M tokens · `Dataset` `Indic NLP`
+- **[BhojpuriCorpus](https://github.com/Satyam810/BhojpuriCorpus)** — Cleaned and deduplicated monolingual pretraining dataset for Bhojpuri (`bho`) with 386,032 documents and ~24.97M estimated tokens · `Dataset` `Indic NLP`
 
 <br/>
 
 ## 💡 Selected Work
 
-- **[LexAI](https://github.com/Satyam810/LexAi)** — Semantic legal research over Indian court judgments using LegalBERT + FAISS · [Live Demo](https://huggingface.co/spaces/Satyam810/lexai) · `Python` `LegalBERT` `FAISS` `Streamlit`
+- **[LexAI](https://github.com/Satyam810/LexAi)** — Semantic legal research: 5,007 Indian judgments indexed with LegalBERT + FAISS; evaluated on 96 queries · [Live Demo](https://huggingface.co/spaces/Satyam810/lexai) · `Python` `LegalBERT` `FAISS` `Streamlit`
 - **[nova-agent](https://github.com/Satyam810/nova-agent)** — Industrial RAG chatbot answering machine questions from PDF manuals via Telegram · `n8n` `OpenAI` `pgvector` `Telegram`
 - **[TapNTray](https://github.com/Satyam810/TapNTray)** — WhatsApp campus food pre-ordering backend with vendor dashboard and Razorpay integration · `FastAPI` `SQLAlchemy` `PostgreSQL`
 - **[safe-text-monitor](https://github.com/Satyam810/safe-text-monitor)** — Real-time harmful text detection API and moderation dashboard · `Python` `LinearSVC` `FastAPI` `Docker`
+
+<br/>
+
+## Open Source Contributions
+
+- **[Free Model Aggregator #96](https://github.com/AryanPatelx/free-model-aggregator/pull/96)** - Merged: fixed Anthropic cache-token accounting for JSON and streaming responses.
+- **[Lelu AI #513](https://github.com/Lelu-ai/lelu/pull/513)** - Under review: preserved authorization errors in the MCP proxy without weakening fail-closed behavior.
+- **[Jaeger #10658](https://github.com/jaegertracing/jaeger/pull/10658)** - Under review: clarified internal trace-time bounds without changing query behavior.
 
 <br/>
 
